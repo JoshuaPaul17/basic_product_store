@@ -30,8 +30,8 @@ if (process.env.NODE_ENV === 'production') {
 
     try {
         await connectDB();
-        app.listen(BACKEND_PORT, IP, () => {
-            console.log(`Server started at http://${IP}:${BACKEND_PORT}`);
+        app.listen(BACKEND_PORT, '0.0.0.0', () => {
+            console.log(`Server started on port ${BACKEND_PORT}`);
         });
     } catch (error) {
         console.error(`Failed to start server: ${error}`);
